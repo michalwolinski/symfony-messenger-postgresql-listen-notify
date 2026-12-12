@@ -1,0 +1,18 @@
+notify-sleep1-rep1 done: 200 latencies
+notify-sleep0.1-rep1 done: 200 latencies
+poll-sleep1-rep1 done: 200 latencies
+poll-sleep0.1-rep1 done: 200 latencies
+notify-sleep1-rep2 done: 200 latencies
+notify-sleep0.1-rep2 done: 200 latencies
+poll-sleep1-rep2 done: 200 latencies
+poll-sleep0.1-rep2 done: 200 latencies
+ALLDONE
+notify-sleep0-rep1 done: 200 latencies
+notify-sleep0-rep2 done: 200 latencies
+ALLDONE
+sparse-notify-sleep1-rep1 done: 40 latencies
+sparse-poll-sleep1-rep1 done: 40 latencies
+sparse-notify-sleep1-rep2 done: 40 latencies
+sparse-poll-sleep1-rep2 done: 40 latencies
+SPARSEDONE
+long idle done

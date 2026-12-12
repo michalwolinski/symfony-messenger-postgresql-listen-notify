@@ -1,0 +1,5 @@
+2|BEGIN
+2|SELECT MIN(available_at) FROM messenger_messages WHERE queue_name IN ($1) AND available_at
+2|COMMIT
+2|SELECT m.* FROM messenger_messages m WHERE (m.queue_name = $1) AND (m.delivered_at is null
+2|LISTEN "messenger_messages"

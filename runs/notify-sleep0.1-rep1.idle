@@ -1,0 +1,12 @@
+1|SELECT c.oid,   n.nspname,   c.relname FROM pg_catalog.pg_class c      LEFT JOIN pg_catalo
+1|SELECT $1 as sametable, conname,   pg_catalog.pg_get_constraintdef(r.oid, $2) as condef,  
+1|SELECT c.oid::pg_catalog.regclass, c.relkind, inhdetachpending, pg_catalog.pg_get_expr(c.r
+1|SELECT pubname FROM pg_catalog.pg_publication p JOIN pg_catalog.pg_publication_rel pr ON p
+1|SELECT pubname      , $1      , $2 FROM pg_catalog.pg_publication p      JOIN pg_catalog.p
+1|SELECT a.attname,   pg_catalog.format_type(a.atttypid, a.atttypmod),   (SELECT pg_catalog.
+1|SELECT pol.polname, pol.polpermissive,   CASE WHEN pol.polroles = $1 THEN $2 ELSE pg_catal
+1|SELECT conname, conrelid::pg_catalog.regclass AS ontable,        pg_catalog.pg_get_constra
+1|SELECT c.relchecks, c.relkind, c.relhasindex, c.relhasrules, c.relhastriggers, c.relrowsec
+1|SELECT c.oid::pg_catalog.regclass FROM pg_catalog.pg_class c, pg_catalog.pg_inherits i WHE
+1|select tgname from pg_trigger where not tgisinternal
+1|SELECT c2.relname, i.indisprimary, i.indisunique, i.indisclustered, i.indisvalid, pg_catal

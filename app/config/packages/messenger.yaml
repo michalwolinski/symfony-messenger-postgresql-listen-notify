@@ -1,0 +1,9 @@
+framework:
+    messenger:
+        transports:
+            async:
+                dsn: 'doctrine://default'
+                options:
+                    use_notify: '%env(bool:USE_NOTIFY)%'
+        routing:
+            'App\Message\Ping': async

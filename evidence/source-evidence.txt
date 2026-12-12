@@ -1,0 +1,80 @@
+## Worker.php: envelopeHandledStart and sleep
+144:                    $envelopeHandledStart = $this->now();
+256:                        if (0 < $sleep = (int) ($options['sleep'] - 1e6 * ($this->now() - $envelopeHandledStart))) {
+## ConsumeMessagesCommand: sleep option
+84:                new InputOption('sleep', null, InputOption::VALUE_REQUIRED, 'Seconds to sleep before asking for new messages after no messages were found', 1),
+379:            'sleep' => $input->getOption('sleep') * 1000000,
+## Connection.php executeInsert
+    {
+        insert:
+        $this->driverConnection->beginTransaction();
+
+        try {
+            $result = $insert();
+
+            if ($this->driverConnection->getDatabasePlatform() instanceof PostgreSQLPlatform) {
+                $this->driverConnection->executeStatement('SELECT pg_notify(?, ?)', [$this->configuration['table_name'], $this->configuration['queue_name']]);
+            }
+
+## PostgreSqlConnection DEFAULT_OPTIONS
+
+    /**
+     * * check_delayed_interval: The interval to check for delayed messages, in milliseconds. Set to 0 to disable checks. Default: 60000 (1 minute)
+     * * get_notify_timeout: The maximum time PostgreSqlNotifyOnIdleListener waits for a NOTIFY while the worker is idle,
+     *                       in milliseconds. Set to 0 to disable waiting. Default: 60000 (1 minute).
+     */
+    protected const DEFAULT_OPTIONS = parent::DEFAULT_OPTIONS + [
+        'check_delayed_interval' => 60000,
+        'get_notify_timeout' => 60000,
+## DoctrineTransportFactory use_notify
+    public function createTransport(#[\SensitiveParameter] string $dsn, array $options, SerializerInterface $serializer): TransportInterface
+    {
+        $useNotify = $options['use_notify'] ?? true;
+        $transportName = $options['transport_name'] ?? null;
+        unset($options['transport_name'], $options['use_notify']);
+        // Always allow PostgreSQL-specific keys, to be able to transparently fallback to the native driver when LISTEN/NOTIFY isn't available
+## listener: onWorkerRunning timeout
+87:            // handled to avoid accumulating unread notifications on connections that never call waitForNotify().
+101:        if (0 >= $timeout = $config['get_notify_timeout']) {
+139:            $this->activeConnection->waitForNotify($timeout);
+## triggers in db
+0
+## DSN with use_notify:
+Unknown option found in DSN: [use_notify]. Allowed options are [table_name, queue_name, redeliver_timeout, auto_setup, check_delayed_interval, get_notify_timeout].
+                    if (null !== $endTime && $this->now() >= $endTime) {
+                        $this->logger?->info('Worker stopped due to time limit of {timeLimit}s exceeded', ['timeLimit' => $options['time_limit']]);
+                        break;
+                    }
+
+                    $envelopeHandled = false;
+                    $envelopeHandledStart = $this->now();
+                    $fetchSize = max(1, $options['fetch_size'] ?? 1);
+
+## listener caps wait by sleep when non-PG transports
+
+        $allTransportNames = $event->getWorker()->getMetadata()->getTransportNames();
+
+        $matched = [];
+        foreach ($allTransportNames as $transportName) {
+
+            if ($this->connectionLost) {
+                $this->connectionLost = false;
+                $this->logger?->info('Worker can wait for PostgreSQL LISTEN/NOTIFY wake-up again, the database connection is back.');
+            }
+
+            // Cap by earliest delayed message across all PG queues: wake up in time to process it
+
+## Connection.php executeInsert, complete (lines 612-625)
+        insert:
+        $this->driverConnection->beginTransaction();
+            $result = $insert();
+                $this->driverConnection->executeStatement('SELECT pg_notify(?, ?)', [$this->configuration['table_name'], $this->configuration['queue_name']]);
+            $this->driverConnection->commit();
+
+## Listener registered in the worker (debug:event-dispatcher WorkerRunningEvent)
+  #4      Symfony\Component\Messenger\Bridge\Doctrine\EventListener\PostgreSqlNotifyOnIdleListener::onWorkerRunning()   0
+
+## PostgreSqlNotifyOnIdleListener.php: deadline cap and the query before every wait
+107:        // Cap by worker deadline (--time-limit) — checked first to avoid a SQL query
+108:        // in getEarliestDelayedMessageTime() when the worker is already past its deadline.
+117:            $earliest = $this->getEarliestDelayedMessageTime();
